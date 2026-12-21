@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sample car illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1a37"/>
+      <stop offset="1" stop-color="#24244a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="115" cy="90" r="185" fill="#ffbc3b" opacity="0.08"/>
+  <circle cx="705" cy="430" r="215" fill="#ffbc3b" opacity="0.07"/>
+  <g fill="none" stroke="#ffbc3b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="265" y="215" width="270" height="92" rx="18" fill="#ffbc3b" fill-opacity="0.12"/>
+    <path d="M335 215 V170 a20 20 0 0 1 20 -20 H425 a20 20 0 0 1 20 20 V215"/>
+    <circle cx="330" cy="315" r="34"/>
+    <circle cx="470" cy="315" r="34"/>
+    <path d="M400 150 V112"/>
+    <circle cx="400" cy="98" r="12" fill="#ffbc3b" fill-opacity="0.2"/>
+  </g>
+  <g fill="#1a1a37" stroke="#ffbc3b" stroke-width="6">
+    <circle cx="330" cy="315" r="13"/>
+    <circle cx="470" cy="315" r="13"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75">
+    <path d="M565 238 h42"/>
+    <path d="M565 266 h64"/>
+    <path d="M565 294 h30"/>
+  </g>
+  <text x="400" y="452" text-anchor="middle" fill="#ffffff" opacity="0.72" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">SSTIA</text>
+</svg>

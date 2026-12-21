@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="SSTIA image placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1a37"/>
+      <stop offset="1" stop-color="#24244a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="120" cy="80" r="190" fill="#ffbc3b" opacity="0.1"/>
+  <circle cx="710" cy="440" r="230" fill="#ffbc3b" opacity="0.08"/>
+  <rect x="282" y="138" width="236" height="174" rx="10" fill="none" stroke="#ffbc3b" stroke-width="7" opacity="0.85"/>
+  <circle cx="346" cy="198" r="23" fill="#ffbc3b" opacity="0.85"/>
+  <path d="M306 288l76-70 58 52 48-38 44 56z" fill="#ffbc3b" opacity="0.55"/>
+  <text x="400" y="374" text-anchor="middle" fill="#ffffff" opacity="0.82" font-family="Montserrat, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">SSTIA</text>
+</svg>

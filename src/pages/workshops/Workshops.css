@@ -1,342 +1,282 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Long Document · theme: Cobalt
- * design-system: design.md · designed-as-app · anchor hue: electric cobalt
- */
-
-.workshop-page {
-  min-height: 100vh;
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
-
-.workshop-container {
-  width: min(1120px, calc(100% - 48px));
-  margin: 0 auto;
-}
-
 /* =========================================================
-   Workshop hero
+   Workshops — index list & detail page
+   (content cards use the shared .edu-card styles in index.css)
    ========================================================= */
 
-.workshop-hero {
-  padding: 148px 0 88px;
-  background: var(--color-paper-2);
-  border-bottom: 1px solid var(--color-rule);
+/* Index: workshop links inside the year card */
+
+.workshop-list {
+  margin-top: 4px;
 }
 
-.workshop-hero .section-label {
-  margin-bottom: 24px;
+.workshop-list li {
+  border-top: 1px solid var(--border);
 }
 
-.workshop-hero h1 {
-  margin: 0 0 28px;
-
-  font-size: clamp(56px, 8vw, 96px);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -3px;
+.workshop-list li:last-child {
+  border-bottom: 1px solid var(--border);
 }
 
-.workshop-intro {
-  max-width: 720px;
-  margin: 0;
-
-  font-size: 20px;
-  line-height: 1.58;
-  letter-spacing: -0.25px;
-
-  color: var(--color-ink-3);
+.workshop-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 4px;
+  color: var(--text-dark);
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: padding var(--ease), color var(--ease);
 }
 
-/* =========================================================
-   Main content
-   ========================================================= */
+.workshop-link:hover {
+  padding-left: 12px;
+  color: var(--primary-deep);
+}
+
+.workshop-arrow {
+  color: var(--primary-deep);
+  transition: transform var(--ease);
+}
+
+.workshop-link:hover .workshop-arrow {
+  transform: translateX(4px);
+}
+
+/* Detail */
 
 .workshop-content {
-  padding: 88px 0;
+  padding-top: 78px;
+  padding-bottom: 80px;
 }
 
 .workshop-info-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 72px;
-  padding-bottom: 88px;
-  border-bottom: 1px solid var(--color-rule);
+  grid-template-columns: 1fr 1fr;
+  gap: 54px;
+  align-items: start;
+  margin-bottom: 74px;
 }
 
-.workshop-info-grid h2 {
-  margin: 25px 0 0;
+.workshop-tagline {
+  margin: 0;
+  color: var(--text-dark);
+  font-family: var(--font-secondary);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+}
 
-  font-size: clamp(42px, 5vw, 64px);
+.workshop-tagline span {
+  display: block;
+}
+
+.workshop-facts {
+  padding: 10px 34px;
+  border-left: 4px solid var(--primary);
+  background-color: var(--light);
+}
+
+.facts-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.facts-list li:last-child {
+  border-bottom: 0;
+}
+
+.fact-label {
+  flex: 0 0 88px;
+  color: var(--primary-deep);
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -2px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.workshop-description {
-  padding-top: 35px;
+.fact-value {
+  color: var(--text-dark);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
 }
-
-.workshop-description p {
-  margin: 0 0 24px;
-
-  font-size: 17px;
-  line-height: 1.62;
-  letter-spacing: -0.2px;
-
-  color: var(--color-ink-2);
-}
-
-.workshop-description p:last-child {
-  margin-bottom: 0;
-}
-
-/* =========================================================
-   Topics — hairline grid
-   ========================================================= */
 
 .workshop-topics {
-  padding: 88px 0;
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.workshop-topics > .section-label {
-  margin-bottom: 40px;
+  margin-bottom: 74px;
 }
 
 .topic-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-
-  background: var(--color-rule);
-  border: 1px solid var(--color-rule);
+  gap: 32px 44px;
+  align-items: start;
 }
 
-.topic-card {
-  min-height: 300px;
-  padding: 35px;
-
-  background: var(--color-paper);
-
-  transition: background-color var(--dur-short) var(--ease-out);
+.topic-item {
+  padding-top: 18px;
+  border-top: 2px solid var(--primary);
 }
 
-.topic-card:hover {
-  background: var(--color-paper-2);
-}
-
-.topic-card > span {
+.topic-number {
   display: block;
-
-  margin-bottom: 55px;
-
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--primary-deep);
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.1em;
-
-  color: var(--color-accent-text);
+  line-height: 1.2;
 }
 
-.topic-card h3 {
-  margin: 0 0 18px;
-
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -0.5px;
+.topic-title {
+  margin: 0 0 12px;
+  color: var(--text-dark);
+  font-family: var(--font-secondary);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.topic-card p {
-  max-width: 420px;
-  margin: 0 0 18px;
-
+.topic-text {
+  margin: 0 0 12px;
+  color: var(--text-color);
   font-size: 15px;
-  line-height: 1.62;
-
-  color: var(--color-ink-3);
+  line-height: 1.9;
 }
 
-.topic-card p:last-child {
+.topic-text:last-child {
   margin-bottom: 0;
 }
 
-/* =========================================================
-   Materials
-   ========================================================= */
-
 .workshop-materials {
-  padding: 88px 0;
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.workshop-materials > .section-label {
-  margin-bottom: 35px;
+  margin-bottom: 56px;
 }
 
 .materials-list {
-  border-top: 1px solid var(--color-rule);
+  display: grid;
+  gap: 12px;
 }
 
 .material-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  padding: 24px 5px;
-
-  border-bottom: 1px solid var(--color-rule);
-
-  color: var(--color-ink);
-  text-decoration: none;
-
-  font-size: 18px;
-  font-weight: 500;
-
-  transition:
-    padding var(--dur-short) var(--ease-out),
-    color var(--dur-short) var(--ease-out),
-    background-color var(--dur-short) var(--ease-out);
-}
-
-.material-link span:last-child {
-  font-size: 22px;
-  color: var(--color-accent-text);
-  transition: transform var(--dur-short) var(--ease-out);
+  gap: 18px;
+  padding: 15px 20px;
+  border-left: 3px solid var(--primary);
+  background-color: var(--light);
+  color: var(--text-dark);
+  transition: background-color var(--ease), transform var(--ease);
 }
 
 .material-link:hover {
-  padding-left: 14px;
-  color: var(--color-accent-text);
-  background-color: var(--color-paper-2);
+  background-color: rgba(255, 188, 59, 0.2);
+  transform: translateX(4px);
 }
 
-.material-link:hover span:last-child {
-  transform: translateX(6px);
+.material-index {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: var(--primary);
+  color: var(--secondary);
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 800;
 }
 
-/* =========================================================
-   Back link
-   ========================================================= */
+.material-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.material-arrow {
+  color: var(--primary-deep);
+  font-size: 19px;
+  transition: transform var(--ease);
+}
+
+.material-link:hover .material-arrow {
+  transform: translate(3px, -3px);
+}
 
 .workshop-back {
-  padding: 60px 0 20px;
+  display: flex;
 }
 
-.workshop-back a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  color: var(--color-accent-text);
-  text-decoration: none;
-
-  font-size: 14px;
-  font-weight: 600;
-
-  transition:
-    gap var(--dur-short) var(--ease-out),
-    color var(--dur-short) var(--ease-out);
-}
-
-.workshop-back a:hover {
-  gap: 14px;
-  color: var(--color-accent-hover);
-}
-
-/* =========================================================
-   Responsive
-   ========================================================= */
-
-@media (max-width: 900px) {
-  .workshop-hero {
-    padding: 124px 0 72px;
-  }
-
+@media (max-width: 991px) {
   .workshop-content {
-    padding: 72px 0;
+    padding-top: 62px;
+    padding-bottom: 66px;
   }
 
   .workshop-info-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding-bottom: 72px;
-  }
-
-  .workshop-description {
-    padding-top: 0;
-  }
-
-  .topic-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .workshop-container {
-    width: min(100% - 40px, 1120px);
-  }
-
-  .workshop-hero {
-    padding: 114px 0 60px;
-  }
-
-  .workshop-hero h1 {
-    font-size: 58px;
-    letter-spacing: -1.8px;
-  }
-
-  .workshop-intro {
-    font-size: 16px;
-  }
-
-  .workshop-content {
-    padding: 56px 0;
-  }
-
-  .workshop-info-grid {
-    padding-bottom: 56px;
-  }
-
-  .workshop-info-grid h2 {
-    font-size: 42px;
-  }
-
-  .workshop-description p {
-    font-size: 15px;
+    gap: 30px;
+    margin-bottom: 56px;
   }
 
   .workshop-topics,
   .workshop-materials {
-    padding: 64px 0;
+    margin-bottom: 56px;
   }
 
-  .topic-card {
-    min-height: auto;
-    padding: 28px;
+  .topic-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .workshop-tagline {
+    font-size: 30px;
+    overflow-wrap: anywhere;
   }
 
-  .topic-card > span {
-    margin-bottom: 35px;
+  .workshop-facts {
+    padding: 6px 16px;
   }
 
-  .topic-card h3 {
-    font-size: 22px;
+  .facts-list li {
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 0;
   }
 
-  .topic-card p {
-    font-size: 14px;
+  .fact-label {
+    flex: none;
+  }
+
+  .fact-value {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .topic-title,
+  .topic-text {
+    overflow-wrap: anywhere;
   }
 
   .material-link {
-    padding: 20px 4px;
-    font-size: 15px;
+    gap: 12px;
+    padding: 13px 12px;
   }
 
-  .material-link span:last-child {
-    font-size: 19px;
+  .material-index {
+    width: 34px;
+    height: 34px;
   }
 
-  .workshop-back {
-    padding-top: 45px;
+  .material-name {
+    font-size: 14px;
   }
 }
