@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="LaTeX typesetting illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1a37"/>
+      <stop offset="1" stop-color="#24244a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="115" cy="90" r="185" fill="#ffbc3b" opacity="0.08"/>
+  <circle cx="705" cy="430" r="215" fill="#ffbc3b" opacity="0.07"/>
+  <rect x="265" y="95" width="270" height="300" rx="18" fill="none" stroke="#ffbc3b" stroke-width="8"/>
+  <path d="M455 95 L535 175" fill="none" stroke="#ffbc3b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M455 95 V175 H535" fill="none" stroke="#ffbc3b" stroke-width="8" stroke-linejoin="round" opacity="0.7"/>
+  <text x="400" y="258" text-anchor="middle" fill="#ffbc3b" font-family="Montserrat, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="2">LaTeX</text>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.78">
+    <path d="M310 302 H490"/>
+    <path d="M310 334 H450"/>
+    <path d="M310 366 H410"/>
+  </g>
+  <text x="400" y="452" text-anchor="middle" fill="#ffffff" opacity="0.72" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">SSTIA</text>
+</svg>

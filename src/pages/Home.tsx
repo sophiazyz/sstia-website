@@ -1,321 +1,273 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import EduCard from "../components/EduCard";
+import Layout from "../components/Layout";
+import SectionHeading from "../components/SectionHeading";
+import { activities } from "../data/activities";
+import type { Localized } from "../i18n/localized";
+import { useLanguage } from "../i18n/useLanguage";
 import "../App.css";
-/*
-import hero1 from "../assets/hero1.jpg";
-import hero2 from "../assets/hero2.jpg";
-import hero3 from "../assets/hero3.jpg";
-import hero4 from "../assets/hero4.jpg";
-import hero5 from "../assets/hero5.jpg";
-import hero6 from "../assets/hero6.jpg";
-*/
-import img1 from "../assets/1.jpg";
-import img2 from "../assets/2.jpg";
-import img3 from "../assets/3.jpg";
-import img4 from "../assets/4.jpg";
-import img5 from "../assets/5.jpg";
-import img6 from "../assets/6.jpg";
 
-const heroImages = [img1, img2, img3, img4, img5, img6];
+import aboutSstiaImg from "../assets/covers/about-sstia.jpg";
+import competitionImg from "../assets/covers/department-competition.jpg";
+import projectsImg from "../assets/covers/department-projects.jpg";
+import publicityImg from "../assets/covers/department-publicity.jpg";
+
+import hero1 from "../assets/hero/hero-1.jpg";
+import hero2 from "../assets/hero/hero-2.jpg";
+import hero3 from "../assets/hero/hero-3.jpg";
+import hero4 from "../assets/hero/hero-4.jpg";
+import hero5 from "../assets/hero/hero-5.jpg";
+
+const heroImages = [hero1, hero2, hero3, hero4, hero5];
 const SLIDE_INTERVAL = 5000;
 
+const heroTitle: Localized<string[]> = {
+  en: ["Technology.", "Innovation.", "Collaboration."],
+  zh: ["技术", "创新", "协作"],
+};
+
+interface DepartmentLinkContent {
+  to: string;
+  image: string;
+  title: Localized;
+  description: Localized;
+}
+
+const departmentLinks: DepartmentLinkContent[] = [
+  {
+    to: "/departments/competition",
+    image: competitionImg,
+    title: { en: "Competition", zh: "竞赛部" },
+    description: {
+      en: "Workshops & Mechanical Competition Prototypes",
+      zh: "Workshop 与机械竞赛原型开发",
+    },
+  },
+  {
+    to: "/departments/projects",
+    image: projectsImg,
+    title: { en: "Projects", zh: "项目部" },
+    description: {
+      en: "GC Science & Mentor Meetups",
+      zh: "GC Science 与导师面对面",
+    },
+  },
+  {
+    to: "/departments/publicity",
+    image: publicityImg,
+    title: { en: "Publicity", zh: "宣传部" },
+    description: {
+      en: "Social Media & SSTIA Merchandise Design",
+      zh: "新媒体运营与 SSTIA 文创设计",
+    },
+  },
+];
+
 function Home() {
+  const { t, l } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const titleLines = l(heroTitle);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroImages.length);
     }, SLIDE_INTERVAL);
-    return () => clearInterval(timer);
-  }, []);
+
+    return () => window.clearInterval(timer);
+  }, [currentSlide]);
+
+  const showPrevious = () =>
+    setCurrentSlide((prev) => (prev - 1 + heroImages.length) % heroImages.length);
+
+  const showNext = () =>
+    setCurrentSlide((prev) => (prev + 1) % heroImages.length);
 
   return (
-    <div className="website">
-      <Navbar />
+    <Layout>
+      {/* ============================= */}
+      {/* Hero slider */}
+      {/* ============================= */}
 
-      <main>
-        {/* ============================= */}
-        {/* Hero */}
-        {/* ============================= */}
+      <section id="home" className="hero-section">
+        {heroImages.map((src, index) => (
+          <div
+            key={index}
+            className={`hero-slide${index === currentSlide ? " is-active" : ""}`}
+            style={{ backgroundImage: `url(${src})` }}
+            aria-hidden="true"
+          />
+        ))}
 
-        <section id="home" className="hero">
-          {heroImages.map((src, index) => (
-            <div
-              key={index}
-              className={`hero-slide ${index === currentSlide ? "hero-slide--active" : ""}`}
-              style={{ backgroundImage: `url(${src})` }}
-            />
-          ))}
+        <div className="hero-overlay" aria-hidden="true" />
+
+        <div className="container hero-container">
           <div className="hero-content">
-            <p className="hero-small-title">
-              Student Science Technology Innovation Association
-            </p>
+            <p className="hero-subtitle">{t("home.heroSubtitle")}</p>
 
             <h1>
-              Technology.
-              <br />
-              Innovation.
-              <br />
-              Collaboration.
+              {titleLines.map((line) => (
+                <span key={line} className="hero-title-line">
+                  {line}
+                </span>
+              ))}
             </h1>
 
-            <p className="hero-description">
-              Connecting students through technology, innovation and
-              collaboration.
-            </p>
+            <p className="hero-desc">{t("home.heroDesc")}</p>
 
-            <a href="#about" className="hero-button">
-              Explore SSTIA
-            </a>
+            <Link to="/activities" className="btn btn-primary">
+              {t("common.exploreActivities")}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        </section>
+        </div>
 
-        {/* ============================= */}
-        {/* About */}
-        {/* ============================= */}
-
-        <section id="about" className="about-section">
-          <div className="about-container">
-            <div className="about-title">
-              <p className="section-label">WHO WE ARE</p>
-              <h2>About<br />SSTIA</h2>
-            </div>
-
-            <div className="about-content">
-              <p className="about-lead">
-                SSTIA, Student Science Technology Innovation Association, is a
-                student organization under SJTU Global College.
-              </p>
-
-              <p>
-                We provide a platform for students to explore new technologies,
-                develop practical skills, exchange ideas and work together on
-                meaningful projects.
-              </p>
-
-              <p>
-                Through workshops, technical events and competitions, we aim to
-                foster a culture of innovation and creativity among students.
-                SSTIA aims to create an active and open community where students
-                can turn ideas into real-world solutions.
-              </p>
-            </div>
+        <div className="container hero-controls">
+          <div className="hero-dots" role="group" aria-label={t("home.heroDots")}>
+            {heroImages.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`hero-dot${index === currentSlide ? " is-active" : ""}`}
+                aria-label={t("home.heroSlide", { n: index + 1 })}
+                aria-current={index === currentSlide ? "true" : undefined}
+                onClick={() => setCurrentSlide(index)}
+              />
+            ))}
           </div>
-        </section>
 
-        {/* ============================= */}
-        {/* Activities */}
-        {/* ============================= */}
-
-        <section id="activities" className="activities-section">
-          <div className="activities-container">
-            <div className="activities-header">
-              <div>
-                <p className="section-label">WHAT WE DO</p>
-                <h2>Activities</h2>
-              </div>
-
-              <p className="activities-intro">
-                Explore our workshops, technical events and projects designed to
-                help students learn, create and connect.
-              </p>
-            </div>
-
-            <div className="activities-grid">
-              {/* Workshops */}
-
-              <article className="activity-card">
-                <div className="activity-number">01</div>
-
-                <div>
-                  <h3>Workshops</h3>
-
-                  <p>
-                    Hands-on workshops where students can learn new technologies
-                    and develop practical, applicable, and transferable skills.
-                  </p>
-
-                  <Link to="/activities/workshops">Learn More →</Link>
-                </div>
-              </article>
-
-              {/* Innovation Events */}
-
-              <article className="activity-card">
-                <div className="activity-number">02</div>
-
-                <div>
-                  <h3>Innovation Events</h3>
-
-                  <p>
-                    Talks, competitions and events that bring students together
-                    to exchange ideas and explore innovation.
-                  </p>
-
-                  <Link to="/activities/events">Learn More →</Link>
-                </div>
-              </article>
-
-              {/* GC Science */}
-
-              <article className="activity-card">
-                <div className="activity-number">03</div>
-
-                <div>
-                  <h3>GC Science</h3>
-
-                  <p>
-                    A student-led publication that showcases the latest
-                    research, projects and achievements in science and
-                    technology.
-                  </p>
-
-                  <Link to="/activities/gc-science">Learn More →</Link>
-                </div>
-              </article>
-            </div>
+          <div className="hero-arrows">
+            <button
+              type="button"
+              className="hero-arrow"
+              aria-label={t("home.heroPrev")}
+              onClick={showPrevious}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="hero-arrow"
+              aria-label={t("home.heroNext")}
+              onClick={showNext}
+            >
+              →
+            </button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ============================= */}
-        {/* Organization */}
-        {/* ============================= */}
+      {/* ============================= */}
+      {/* About */}
+      {/* ============================= */}
 
-        <section id="members" className="organization-section">
-          <div className="organization-container">
-            {/* Section Header */}
+      <section id="about" className="section about-section">
+        <div className="container">
+          <div className="about-row">
+            <div className="about-copy">
+              <SectionHeading
+                eyebrow={t("home.aboutEyebrow")}
+                title={t("home.aboutTitle")}
+              />
 
-            <div className="organization-header">
-              <div>
-                <p className="section-label organization-label">
-                  OUR ORGANIZATION
-                </p>
+              <p className="about-lead">{t("home.aboutLead")}</p>
+              <p>{t("home.aboutP1")}</p>
+              <p>{t("home.aboutP2")}</p>
 
-                <h2>Organization</h2>
-              </div>
-
-              <p className="organization-intro">
-                A collaborative structure built around technology, innovation
-                and student development.
-              </p>
+              <Link to="/activities" className="btn btn-outline-primary">
+                {t("common.learnMore")}
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
 
-            {/* Main Organization Structure */}
-
-            <div className="organization-structure">
-              {/* Top Level Organization */}
-
-              <div className="organization-main">
-                {/* Presidium */}
-
-                <div className="organization-card">
-                  <span className="organization-number">01</span>
-
-                  <div>
-                    <h3>Presidium</h3>
-                    <p></p>
-                  </div>
-                </div>
-
-                {/* Department Heads */}
-
-                <div className="organization-card organization-card-main">
-                  <span className="organization-number">02</span>
-
-                  <div>
-                    <h3>Department Heads</h3>
-                    <p></p>
-                  </div>
-                </div>
-
-                {/* Advisors */}
-
-                <div className="organization-card">
-                  <span className="organization-number">03</span>
-
-                  <div>
-                    <h3>Advisory Board</h3>
-                    <p></p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Department Structure */}
-
-              <div className="department-structure">
-                {/* Vertical connection from Department Heads */}
-
-                <div className="department-main-line"></div>
-
-                {/* Horizontal connection to three departments */}
-
-                <div className="department-horizontal-line"></div>
-
-                <div className="department-grid">
-                  {/* Competition */}
-
-                  <div className="department-card">
-                    <span className="department-number">01</span>
-
-                    <div>
-                      <h3>Competition</h3>
-                      <p></p>
-                    </div>
-
-                    <div className="department-line"></div>
-
-                    <span className="department-description">
-                      Workshops &amp; Mechanical Competition Prototypes
-                    </span>
-
-                    <Link to="/departments/competition">Learn More →</Link>
-                  </div>
-
-                  {/* Projects */}
-
-                  <div className="department-card">
-                    <span className="department-number">02</span>
-
-                    <div>
-                      <h3>Projects</h3>
-                      <p></p>
-                    </div>
-
-                    <div className="department-line"></div>
-
-                    <span className="department-description">
-                      GC Science &amp; Mentor Meetups
-                    </span>
-
-                    <Link to="/departments/projects">Learn More →</Link>
-                  </div>
-
-                  {/* Publicity */}
-
-                  <div className="department-card">
-                    <span className="department-number">03</span>
-
-                    <div>
-                      <h3>Publicity</h3>
-                      <p></p>
-                    </div>
-
-                    <div className="department-line"></div>
-
-                    <span className="department-description">
-                      Social Media &amp; SSTIA Merchandise Design
-                    </span>
-
-                    <Link to="/departments/publicity">Learn More →</Link>
-                  </div>
-                </div>
+            <div className="about-media">
+              <div className="about-media-frame">
+                <img
+                  src={aboutSstiaImg}
+                  alt={t("home.aboutImageAlt")}
+                  loading="lazy"
+                />
               </div>
             </div>
           </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      </section>
+
+      {/* ============================= */}
+      {/* Activities */}
+      {/* ============================= */}
+
+      <section id="activities" className="section bg-gray activities-section">
+        <div className="container">
+          <SectionHeading
+            eyebrow={t("home.activitiesEyebrow")}
+            title={t("home.activitiesTitle")}
+            intro={t("home.activitiesIntro")}
+          />
+
+          <div className="activity-grid">
+            {activities.map((activity) => (
+              <EduCard
+                key={activity.to}
+                image={activity.image}
+                imageAlt={l(activity.title)}
+                title={l(activity.title)}
+                description={l(activity.description)}
+                action={
+                  <Link
+                    to={activity.to}
+                    className="btn btn-primary btn-sm"
+                  >
+                    {t("common.learnMore")}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                }
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================= */}
+      {/* Organization */}
+      {/* ============================= */}
+
+      <section id="members" className="section organization-section">
+        <div className="container">
+          <SectionHeading
+            eyebrow={t("home.orgEyebrow")}
+            title={t("home.orgTitle")}
+            intro={t("home.orgIntro")}
+          />
+
+          <div className="org-dept-grid">
+            {departmentLinks.map((department) => (
+              <EduCard
+                key={department.to}
+                image={department.image}
+                imageAlt={l(department.title)}
+                tags={[t("common.department")]}
+                title={l(department.title)}
+                description={l(department.description)}
+                action={
+                  <Link
+                    to={department.to}
+                    className="btn btn-primary btn-sm"
+                  >
+                    {t("common.learnMore")}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                }
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </Layout>
   );
 }
 

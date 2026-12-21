@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="GitHub workshop collaboration illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1a37"/>
+      <stop offset="1" stop-color="#24244a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="115" cy="90" r="185" fill="#ffbc3b" opacity="0.08"/>
+  <circle cx="705" cy="430" r="215" fill="#ffbc3b" opacity="0.07"/>
+  <g fill="none" stroke="#ffbc3b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="150" r="24"/>
+    <circle cx="300" cy="330" r="24"/>
+    <path d="M300 174 V306"/>
+    <path d="M324 150 H420 a40 40 0 0 1 40 40 V245"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <circle cx="460" cy="275" r="24"/>
+    <path d="M460 299 V340 a30 30 0 0 1 -30 30 H340"/>
+    <path d="M340 370 L300 370 L300 400" opacity="0"/>
+  </g>
+  <g fill="none" stroke="#ffbc3b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M490 275 H540"/>
+    <path d="M518 253 L542 275 L518 297"/>
+  </g>
+  <g fill="#ffbc3b">
+    <circle cx="300" cy="150" r="9"/>
+    <circle cx="300" cy="330" r="9"/>
+    <circle cx="460" cy="275" r="9"/>
+  </g>
+  <text x="400" y="452" text-anchor="middle" fill="#ffffff" opacity="0.72" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">SSTIA</text>
+</svg>

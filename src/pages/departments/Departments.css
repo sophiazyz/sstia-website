@@ -1,363 +1,128 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Catalogue · theme: Cobalt
- * design-system: design.md · designed-as-app · anchor hue: electric cobalt
- */
-
-.publicity-page {
-  min-height: 100vh;
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
-
-.publicity-container {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 148px 40px 104px;
-}
-
 /* =========================================================
-   Page header
+   Departments & Merchandise
+   (cards themselves use the shared .edu-card styles in index.css)
    ========================================================= */
 
-.page-header {
-  margin-bottom: 64px;
+.department-section {
+  padding-top: 78px;
 }
 
-.main-title {
-  margin: 0;
-
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -2.2px;
-
-  color: var(--color-ink);
-}
-
-.cn-title {
-  font-family: var(--font-body);
-  font-weight: 400;
-  color: var(--color-ink-3);
-  letter-spacing: -0.2px;
-}
-
-.page-header .subpage-intro {
-  margin-top: 20px;
-}
-
-/* =========================================================
-   Cards
-   ========================================================= */
-
-.content-grid {
+.department-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 1px;
-
-  background: var(--color-rule);
-  border: 1px solid var(--color-rule);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
 }
 
-.info-card {
-  min-height: 320px;
-  padding: 40px;
+/* Merchandise grid */
 
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  background: var(--color-paper);
-
-  transition:
-    background-color var(--dur-short) var(--ease-out),
-    transform var(--dur-short) var(--ease-out);
+.merch-section {
+  padding-top: 76px;
 }
-
-.info-card:hover {
-  background: var(--color-graphite);
-  transform: translateY(-4px);
-}
-
-.category-tag {
-  display: inline-block;
-  margin-bottom: 20px;
-  padding: 4px 10px;
-
-  background: var(--color-accent-soft);
-  color: var(--color-accent-text);
-
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  border-radius: 4px;
-}
-
-.info-card h3 {
-  margin: 0 0 20px;
-
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.6px;
-
-  color: var(--color-ink);
-
-  transition: color var(--dur-short) var(--ease-out);
-}
-
-.info-card p {
-  margin: 0 0 30px;
-
-  font-size: 15px;
-  line-height: 1.7;
-
-  color: var(--color-ink-3);
-
-  transition: color var(--dur-short) var(--ease-out);
-}
-
-.learn-more {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  color: var(--color-accent-text);
-
-  font-size: 0.9rem;
-  font-weight: 600;
-
-  text-decoration: none;
-
-  transition: color var(--dur-short) var(--ease-out);
-}
-
-.learn-more span {
-  transition: transform var(--dur-short) var(--ease-out);
-}
-
-.learn-more:hover {
-  color: var(--color-accent-hover);
-}
-
-.learn-more:hover span {
-  transform: translateX(5px);
-}
-
-.info-card:hover h3 {
-  color: var(--color-graphite-ink);
-}
-
-.info-card:hover p {
-  color: var(--color-graphite-mut);
-}
-
-.info-card:hover .category-tag {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-bright);
-}
-
-.info-card:hover .learn-more {
-  color: var(--color-accent-bright);
-}
-
-/* =========================================================
-   Footer / back link
-   ========================================================= */
-
-.page-footer {
-  margin-top: 64px;
-  padding-top: 30px;
-  border-top: 1px solid var(--color-rule);
-}
-
-.back-home {
-  color: var(--color-ink-3);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: color var(--dur-short) var(--ease-out);
-}
-
-.back-home:hover {
-  color: var(--color-ink);
-}
-
-/* =========================================================
-   Merchandise grid
-   ========================================================= */
 
 .merch-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
 
-.merch-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.merch-image {
-  width: 100%;
+/* Product photos are square, so keep the square crop for this grid only. */
+.merch-card .edu-card-media {
   aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-rule);
-  cursor: pointer;
-  transition:
-    transform var(--dur-short) var(--ease-out),
-    border-color var(--dur-short) var(--ease-out);
 }
 
-.merch-image:hover {
-  transform: scale(1.03);
-  border-color: var(--color-accent);
-}
-
-.merch-caption {
-  margin-top: 12px;
-
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: -0.1px;
-
-  color: var(--color-ink-3);
-  text-align: center;
-}
-
-/* =========================================================
-   Lightbox
-   ========================================================= */
+/* Lightbox */
 
 .lightbox-overlay {
   position: fixed;
+  z-index: 2000;
   inset: 0;
-  background: color-mix(in oklab, var(--color-graphite) 88%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-  cursor: pointer;
-  animation: fadeIn var(--dur-short) var(--ease-out);
+  padding: 24px;
+  background-color: rgba(26, 26, 55, 0.9);
+  cursor: zoom-out;
+  animation: fadeIn 0.2s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .lightbox-content {
   position: relative;
   max-width: 90vw;
-  max-height: 90vh;
+  max-height: 88vh;
   cursor: default;
 }
 
 .lightbox-image {
+  display: block;
   max-width: 90vw;
-  max-height: 90vh;
+  max-height: 86vh;
+  border: 4px solid var(--white);
+  background-color: var(--white);
   object-fit: contain;
-  border-radius: var(--radius-card);
 }
 
 .lightbox-close {
   position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-card);
-  border: none;
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  font-size: 1rem;
-  cursor: pointer;
+  top: -16px;
+  right: -16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--dur-short) var(--ease-out);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background-color: var(--primary);
+  color: var(--secondary);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
 }
 
 .lightbox-close:hover {
-  background: var(--color-accent-hover);
+  background-color: var(--white);
+  color: var(--secondary);
 }
 
-/* =========================================================
-   Responsive
-   ========================================================= */
-
-@media (max-width: 900px) {
-  .publicity-container {
-    padding: 120px 30px 80px;
+@media (max-width: 991px) {
+  .department-section,
+  .merch-section {
+    padding-top: 60px;
   }
 
-  .content-grid {
+  .department-grid {
     grid-template-columns: 1fr;
-  }
-
-  .info-card {
-    min-height: auto;
+    gap: 24px;
   }
 
   .merch-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
 }
 
 @media (max-width: 600px) {
-  .publicity-container {
-    padding: 110px 20px 64px;
-  }
-
-  .page-header {
-    margin-bottom: 44px;
-  }
-
-  .main-title {
-    font-size: 2rem;
-    line-height: 1.16;
-    letter-spacing: -1.4px;
-  }
-
-  .cn-title {
-    display: block;
-    margin-top: 6px;
-  }
-
-  .page-header .subpage-intro {
-    margin-top: 14px;
-    font-size: 1rem;
-  }
-
-  .info-card {
-    padding: 28px 24px;
-  }
-
-  .info-card h3 {
-    font-size: 1.5rem;
-  }
-
-  .info-card p {
-    font-size: 0.95rem;
-  }
-
-  .learn-more {
-    font-size: 0.85rem;
-  }
-
   .merch-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
-  .merch-caption {
-    font-size: 0.8rem;
-  }
-
-  .page-footer {
-    margin-top: 44px;
+  .lightbox-close {
+    top: -12px;
+    right: -8px;
+    width: 36px;
+    height: 36px;
   }
 }
