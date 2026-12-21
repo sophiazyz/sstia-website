@@ -46,7 +46,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["LaTeX.", "Write.", "Publish."],
-      zh: ["LaTeX。", "写作。", "发布。"],
+      zh: ["LaTeX", "写作", "发布"],
     },
     facts: {
       en: {
@@ -119,7 +119,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["UPC.", "Explore.", "Compete."],
-      zh: ["UPC。", "探索。", "竞技。"],
+      zh: ["UPC", "探索", "竞技"],
     },
     facts: {
       en: {
@@ -186,7 +186,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["SolidWorks.", "Design.", "Build."],
-      zh: ["SolidWorks。", "设计。", "构建。"],
+      zh: ["SolidWorks", "设计", "构建"],
     },
     facts: {
       en: {
@@ -255,7 +255,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["Python.", "Code.", "Create."],
-      zh: ["Python。", "编码。", "创造。"],
+      zh: ["Python", "编码", "创造"],
     },
     facts: {
       en: {
@@ -336,7 +336,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["Sample Car.", "Build.", "Drive."],
-      zh: ["样车。", "搭建。", "驱动。"],
+      zh: ["样车", "搭建", "驱动"],
     },
     facts: {
       en: {
@@ -411,7 +411,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["Deep Learning.", "Train.", "Innovate."],
-      zh: ["深度学习。", "训练。", "创新。"],
+      zh: ["深度学习", "训练", "创新"],
     },
     facts: {
       en: {
@@ -486,7 +486,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["LaTeX.", "Write.", "Publish."],
-      zh: ["LaTeX。", "写作。", "发布。"],
+      zh: ["LaTeX", "写作", "发布"],
     },
     facts: {
       en: {
@@ -566,7 +566,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["SolidWorks.", "Design.", "Build."],
-      zh: ["SolidWorks。", "设计。", "构建。"],
+      zh: ["SolidWorks", "设计", "构建"],
     },
     facts: {
       en: {
@@ -639,7 +639,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["UPC.", "Explore.", "Compete."],
-      zh: ["UPC。", "探索。", "竞技。"],
+      zh: ["UPC", "探索", "竞技"],
     },
     facts: {
       en: {
@@ -710,7 +710,7 @@ export const workshops: Record<string, Workshop> = {
     },
     tagline: {
       en: ["GitHub.", "Collaborate.", "Contribute."],
-      zh: ["GitHub。", "协作。", "贡献。"],
+      zh: ["GitHub", "协作", "贡献"],
     },
     facts: {
       en: {

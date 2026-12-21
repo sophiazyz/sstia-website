@@ -24,7 +24,7 @@ const SLIDE_INTERVAL = 5000;
 
 const heroTitle: Localized<string[]> = {
   en: ["Technology.", "Innovation.", "Collaboration."],
-  zh: ["技术。", "创新。", "协作。"],
+  zh: ["技术", "创新", "协作"],
 };
 
 interface DepartmentLinkContent {
